@@ -1,0 +1,12 @@
+name = "specstream-edge"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[vars]
+# Seconds an edge cache keeps a search reply when the worker uses its own key. 0 turns caching off.
+SEARCH_CACHE_SECONDS = "300"
+
+# Secrets never go in this file. Set them with:
+#   npx wrangler secret put SPECSTREAM_API_KEY   (optional: the worker's own key)
+#   npx wrangler secret put PROXY_TOKEN          (required with SPECSTREAM_API_KEY: callers send it as x-proxy-token)
+# For wrangler dev, put the same names in .dev.vars (it is in .gitignore).
